@@ -17,12 +17,12 @@
         <!-- Кнопки управления -->
         <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
             <Button Grid.Column="0" Content="Случайные числа" Width="150"
-                    HorizontalContentAlignment="Center" Click="ButtonRandom_Click" />
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="ButtonRandom_Click" />
             <Button Grid.Column="1" Content="Поменять максимум и минимум местами"
                     HorizontalAlignment="Center" Width="310"
-                    HorizontalContentAlignment="Center" Click="ButtonTask_Click" />
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="ButtonTask_Click" />
             <Button Grid.Column="2" Content="Выход" Width="100"
-                    HorizontalContentAlignment="Center" Click="ButtonExit_Click" />
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="ButtonExit_Click" />
         </Grid>
 
         <!-- Нижняя панель: логотип, информация и ссылка -->
