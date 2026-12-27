@@ -1,0 +1,44 @@
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+
+namespace LAB5df_Avalonia;
+
+public partial class Window2 : Window
+{
+    private readonly MainWindow? _mainWindow;
+    private bool _returningToMain;
+
+    public Window2()
+    {
+        InitializeComponent();
+    }
+
+    public Window2(MainWindow mainWindow) : this()
+    {
+        _mainWindow = mainWindow;
+        LabelSummary.Text =
+            "Итак, вы любите C#? " + (mainWindow.LikesCSharp ? "Да!" : "нет...") +
+            "\n" + mainWindow.SelectedCountryInfo;
+    }
+
+    private void ButtonBack_Click(object? sender, RoutedEventArgs e)
+    {
+        _returningToMain = true;
+        Close();
+        _mainWindow?.Show();
+    }
+
+    private void ButtonExit_Click(object? sender, RoutedEventArgs e)
+    {
+        MainWindow.ShutdownApp();
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (!_returningToMain && _mainWindow != null)
+        {
+            _mainWindow.Show();
+        }
+    }
+}

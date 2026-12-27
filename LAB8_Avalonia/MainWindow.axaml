@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB8_Avalonia.MainWindow"
+        Title="Работа с ini-файлами"
+        Icon="avares://LAB8_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="490" Height="390"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="18" RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="10">
+        <!-- Строка с любимым языком -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <TextBlock Grid.Column="0"
+                       Text="Любимый язык программирования:"
+                       VerticalAlignment="Center" />
+            <TextBox x:Name="TextBox1" Grid.Column="1" Text="C#" />
+        </Grid>
+
+        <!-- Флажок + кнопка быстрой очистки -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+            <CheckBox x:Name="CheckBox1" Grid.Column="0" Content="Согласен" IsChecked="True" />
+            <Button Grid.Column="1" Content="Очистить поля" Click="ButtonClear_Click" />
+        </Grid>
+
+        <!-- Многострочный редактор (аналог RichTextBox) -->
+        <TextBox x:Name="RichTextBox1"
+                 Grid.Row="2"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+
+        <!-- Пояснение -->
+        <TextBlock Grid.Row="3"
+                   Text="Программа сохранит при выходе данные в ini-файле,&#x0a;и при следующем запуске их восстановит"
+                   TextAlignment="Center"
+                   Foreground="#444444" />
+
+        <!-- Флажок сброса файла настроек при выходе -->
+        <CheckBox x:Name="CheckBoxReset"
+                  Grid.Row="4"
+                  Content="Хочу выйти &quot;и начать всё заново&quot; (удалить ini-файл)" />
+    </Grid>
+</Window>

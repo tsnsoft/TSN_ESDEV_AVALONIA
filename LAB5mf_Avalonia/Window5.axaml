@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LAB5mf_Avalonia"
+        x:Class="LAB5mf_Avalonia.Window5"
+        Title="Окно 5"
+        Icon="avares://LAB5mf_Avalonia/Assets/TSN_SOFT4.ico"
+        Width="480" Height="360"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="16" RowDefinitions="*,Auto" RowSpacing="16">
+        <DataGrid x:Name="DataGrid1"
+                  Grid.Row="0"
+                  Width="280"
+                  Height="160"
+                  IsReadOnly="True"
+                  HeadersVisibility="None"
+                  GridLinesVisibility="All"
+                  FontSize="18"
+                  BorderBrush="#CCCCCC"
+                  BorderThickness="1"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="*" Binding="{Binding Value}" x:DataType="local:TableRowItem" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="110,*,110" VerticalAlignment="Center">
+            <Button Grid.Column="0" Content="Назад" FontSize="18" Height="42"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonBack_Click" />
+            <Image Grid.Column="1" Source="avares://LAB5mf_Avalonia/Assets/csharp.png"
+                   Width="52" Height="50" HorizontalAlignment="Center" />
+            <Button Grid.Column="2" Content="Выход" FontSize="18" Height="42"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonExit_Click" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB3_Avalonia.MainWindow"
+        Title="Решение квадратного уравнения"
+        Icon="avares://LAB3_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="400" Height="250"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="16" RowDefinitions="Auto,Auto,Auto,Auto,*" ColumnDefinitions="Auto,130,20,Auto,*">
+        <!-- Поля ввода a, b, c -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="a =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxA" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" />
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="b =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxB" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" />
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="c =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxC" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" />
+
+        <!-- Вывод дискриминанта -->
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="D =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxDiskriminant" Grid.Row="3" Grid.Column="1" IsReadOnly="True" Margin="0,0,0,10" />
+
+        <!-- Картинка с формулой уравнения -->
+        <Image Grid.Row="0" Grid.RowSpan="2" Grid.Column="3" Grid.ColumnSpan="2"
+               Source="avares://LAB3_Avalonia/Assets/quadratic_equation.png"
+               Stretch="Uniform" Height="64" Margin="0,0,0,10" />
+
+        <!-- Вывод корней x1, x2 -->
+        <TextBlock Grid.Row="2" Grid.Column="3" Text="x1 =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxX1" Grid.Row="2" Grid.Column="4" IsReadOnly="True" Margin="0,0,0,10" />
+
+        <TextBlock Grid.Row="3" Grid.Column="3" Text="x2 =" VerticalAlignment="Center" Margin="0,0,8,10" />
+        <TextBox x:Name="TextBoxX2" Grid.Row="3" Grid.Column="4" IsReadOnly="True" Margin="0,0,0,10" />
+
+        <!-- Кнопка расчёта -->
+        <Button x:Name="ButtonSolution"
+                Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="5"
+                Content="Решение"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                VerticalAlignment="Bottom"
+                Height="34"
+                Click="ButtonSolution_Click" />
+    </Grid>
+</Window>

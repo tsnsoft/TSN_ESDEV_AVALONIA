@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB5mf_Avalonia.Window3"
+        Title="Окно 3"
+        Icon="avares://LAB5mf_Avalonia/Assets/TSN_SOFT4.ico"
+        Width="480" Height="360"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto" RowSpacing="16">
+        <ComboBox x:Name="ComboBox1" Grid.Row="0" FontSize="18" Width="280"
+                  HorizontalAlignment="Center" Margin="0,24,0,0"
+                  SelectionChanged="ComboBox1_SelectionChanged">
+            <ComboBoxItem Content="безумно" />
+            <ComboBoxItem Content="сильно" />
+            <ComboBoxItem Content="немного" />
+            <ComboBoxItem Content="так себе" />
+        </ComboBox>
+
+        <TextBlock x:Name="Label1" Grid.Row="1" FontSize="22"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="110,*,110" VerticalAlignment="Center">
+            <Button Grid.Column="0" Content="Назад" FontSize="18" Height="42"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonBack_Click" />
+            <Image Grid.Column="1" Source="avares://LAB5mf_Avalonia/Assets/csharp.png"
+                   Width="64" Height="62" HorizontalAlignment="Center" />
+            <Button Grid.Column="2" Content="Далее" FontSize="18" Height="42"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonNext_Click" />
+        </Grid>
+    </Grid>
+</Window>

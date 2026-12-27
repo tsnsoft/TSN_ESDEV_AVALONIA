@@ -1,0 +1,52 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB7_Avalonia.MainWindow"
+        Title="Технология Drag &amp; Drop"
+        Icon="avares://LAB7_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="600" Height="300"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="18" RowDefinitions="*,Auto,Auto,Auto" RowSpacing="12">
+        <!-- Два многострочных текстовых поля -->
+        <Grid Grid.Row="0" ColumnDefinitions="180,*" ColumnSpacing="20">
+            <TextBox x:Name="TextBox1"
+                     Grid.Column="0"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     DragDrop.AllowDrop="True" />
+
+            <TextBox x:Name="TextBox2"
+                     Grid.Column="1"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     PlaceholderText="Перетащите текст сюда или отсюда..."
+                     DragDrop.AllowDrop="True" />
+        </Grid>
+
+        <!-- Метка-надпись (поддерживает и перетаскивание, и приём текста) -->
+        <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="6">
+            <TextBlock x:Name="Label1"
+                       Text="C# - это круто !"
+                       TextAlignment="Center"
+                       Background="Transparent"
+                       DragDrop.AllowDrop="True" />
+        </Border>
+
+        <!-- Однострочное текстовое поле -->
+        <TextBox x:Name="TextBox3"
+                 Grid.Row="2"
+                 PlaceholderText="Однострочное поле (поддерживает Drag &amp; Drop)"
+                 DragDrop.AllowDrop="True" />
+
+        <!-- Кнопка выхода (на неё тоже можно перетащить текст, как в исходном примере) -->
+        <Button x:Name="ButtonExit"
+                Grid.Row="3"
+                Content="Выход"
+                Height="38"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                DragDrop.AllowDrop="True"
+                Click="ButtonExit_Click" />
+    </Grid>
+</Window>

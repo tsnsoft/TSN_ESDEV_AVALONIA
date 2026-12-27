@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB5df_Avalonia.Window2"
+        Title="Вторая форма (окно)"
+        Icon="avares://LAB5df_Avalonia/Assets/TSN-SOFT3.ico"
+        Background="DimGray"
+        Width="420" Height="210"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20" RowDefinitions="*,Auto" RowSpacing="16">
+        <TextBlock x:Name="LabelSummary"
+                   Grid.Row="0"
+                   FontSize="16"
+                   Foreground="Cornsilk"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   TextAlignment="Center" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Button Grid.Column="0" Content="Назад" Height="38"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonBack_Click" />
+            <Button Grid.Column="1" Content="Выход" Height="38"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonExit_Click" />
+        </Grid>
+    </Grid>
+</Window>

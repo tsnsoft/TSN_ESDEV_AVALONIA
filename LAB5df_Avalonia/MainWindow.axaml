@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LAB5df_Avalonia.MainWindow"
+        Title="Компоненты выбора"
+        Icon="avares://LAB5df_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="720" Height="460"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="14" RowDefinitions="*,Auto" RowSpacing="12">
+        <TabControl x:Name="MainTabControl" Grid.Row="0" SelectionChanged="MainTabControl_SelectionChanged">
+            <!-- Вкладка 1 -->
+            <TabItem Header="Вкладка 1">
+                <Grid Margin="10" ColumnDefinitions="*,250" RowDefinitions="Auto,*" ColumnSpacing="16" RowSpacing="12">
+                    <!-- Левая верхняя панель: CheckBox + ComboBox -->
+                    <Border Grid.Row="0" Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="12">
+                        <StackPanel Spacing="10">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                                <CheckBox x:Name="CheckBoxLike" Grid.Column="0"
+                                          Content="Вы любите C# ?"
+                                          VerticalAlignment="Center"
+                                          IsCheckedChanged="CheckBoxLike_IsCheckedChanged" />
+                                <ComboBox x:Name="ComboBoxDegree" Grid.Column="1"
+                                          HorizontalAlignment="Stretch"
+                                          IsEnabled="False"
+                                          SelectionChanged="ComboBoxDegree_SelectionChanged">
+                                    <ComboBoxItem Content="безумно" />
+                                    <ComboBoxItem Content="сильно" />
+                                    <ComboBoxItem Content="немного" />
+                                    <ComboBoxItem Content="так себе" />
+                                </ComboBox>
+                            </Grid>
+                            <TextBlock x:Name="LabelDegree"
+                                       FontWeight="Bold"
+                                       TextDecorations="Underline"
+                                       IsVisible="False" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Правая верхняя панель: RadioButton (аналог GroupBox) -->
+                    <Border Grid.Row="0" Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="В чём сила?" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <RadioButton x:Name="RadioKnowledge" GroupName="Power" Content="Знания" IsCheckedChanged="RadioPower_IsCheckedChanged" />
+                            <RadioButton x:Name="RadioMoney" GroupName="Power" Content="Власть и деньги" IsCheckedChanged="RadioPower_IsCheckedChanged" />
+                            <RadioButton x:Name="RadioTruth" GroupName="Power" Content="Истина" IsCheckedChanged="RadioPower_IsCheckedChanged" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Левая нижняя панель: список флажков «Магазинчик» (аналог CheckedListBox) -->
+                    <Border Grid.Row="1" Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="12">
+                        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                            <TextBlock Grid.Row="0" Text="Магазинчик" FontWeight="SemiBold" />
+                            <WrapPanel x:Name="ShopPanel" Grid.Row="1" Orientation="Horizontal">
+                                <CheckBox Content="хлеб" Width="110" Margin="0,0,10,6" />
+                                <CheckBox Content="молоко" Width="110" Margin="0,0,10,6" />
+                                <CheckBox Content="соль" Width="110" Margin="0,0,10,6" />
+                                <CheckBox Content="сахар" Width="110" Margin="0,0,10,6" />
+                                <CheckBox Content="мука" Width="110" Margin="0,0,10,6" />
+                            </WrapPanel>
+                            <Button Grid.Row="2" Content="Купить" HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Center" Height="36" Click="ButtonBuy_Click" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Правая нижняя панель: ListBox стран -->
+                    <Border Grid.Row="1" Grid.Column="1" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="12">
+                        <Grid RowDefinitions="*,Auto" RowSpacing="8">
+                            <ListBox x:Name="ListBoxCountries" Grid.Row="0"
+                                     SelectionChanged="ListBoxCountries_SelectionChanged">
+                                <ListBoxItem Content="Казахстан" />
+                                <ListBoxItem Content="Россия" />
+                                <ListBoxItem Content="Германия" />
+                                <ListBoxItem Content="Америка" />
+                            </ListBox>
+                            <TextBlock x:Name="LabelCountry" Grid.Row="1" Text="Выбран(-а): Казахстан" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 2 -->
+            <TabItem Header="Вкладка 2">
+                <StackPanel Margin="14" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                        <TextBlock Text="Время:" VerticalAlignment="Center" />
+                        <TimePicker x:Name="TimePickerMain" SelectedTimeChanged="TimePickerMain_SelectedTimeChanged" />
+                    </StackPanel>
+                    <Calendar x:Name="CalendarMain" SelectedDatesChanged="CalendarMain_SelectedDatesChanged" />
+                    <TextBlock x:Name="LabelDateTime" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Кнопки навигации -->
+        <Grid Grid.Row="1" ColumnDefinitions="220,*" ColumnSpacing="16">
+            <Button Grid.Column="0" Content="Вперёд" Height="40"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonNext_Click" />
+            <Button Grid.Column="1" Content="Выход" Height="40"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Click="ButtonExit_Click" />
+        </Grid>
+    </Grid>
+</Window>

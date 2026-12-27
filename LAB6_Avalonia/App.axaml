@@ -1,0 +1,9 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LAB6_Avalonia.App"
+             RequestedThemeVariant="Light">
+    <!-- Светлая тема для предсказуемых цветов; можно заменить на "Dark" или "Default" -->
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>
