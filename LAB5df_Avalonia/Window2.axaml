@@ -19,11 +19,11 @@
                    TextAlignment="Center" />
 
         <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
-            <Button Grid.Column="0" Content="Назад" Height="38"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+            <Button Grid.Column="0" Content="Назад" Height="38" Background="Gainsboro" Foreground="Black"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonBack_Click" />
-            <Button Grid.Column="1" Content="Выход" Height="38"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+            <Button Grid.Column="1" Content="Выход" Height="38" Background="Gainsboro" Foreground="Black"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonExit_Click" />
         </Grid>
     </Grid>

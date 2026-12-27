@@ -3,7 +3,7 @@
         x:Class="LAB5df_Avalonia.MainWindow"
         Title="Компоненты выбора"
         Icon="avares://LAB5df_Avalonia/Assets/TSN-SOFT3.ico"
-        Width="720" Height="515"
+        Width="720" Height="555"
         CanResize="False"
         WindowStartupLocation="CenterScreen">
 
@@ -59,7 +59,7 @@
                                 <CheckBox Content="мука" Margin="0,0,8,4" />
                             </UniformGrid>
                             <Button Grid.Row="2" Content="Купить" HorizontalAlignment="Stretch"
-                                    HorizontalContentAlignment="Center" Height="36" Click="ButtonBuy_Click" />
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="36" Click="ButtonBuy_Click" />
                         </Grid>
                     </Border>
 
@@ -95,10 +95,10 @@
         <!-- Кнопки навигации -->
         <Grid Grid.Row="1" ColumnDefinitions="220,*" ColumnSpacing="16">
             <Button Grid.Column="0" Content="Вперёд" Height="40"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonNext_Click" />
             <Button Grid.Column="1" Content="Выход" Height="40"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonExit_Click" />
         </Grid>
     </Grid>

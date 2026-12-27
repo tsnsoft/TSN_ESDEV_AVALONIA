@@ -36,7 +36,9 @@ public partial class Window2 : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (!_returningToMain && _mainWindow != null)
+        // Крестик возвращает в главное окно, но при общем завершении программы его не показываем
+        if (!_returningToMain && _mainWindow != null &&
+            e.CloseReason != WindowCloseReason.ApplicationShutdown)
         {
             _mainWindow.Show();
         }
