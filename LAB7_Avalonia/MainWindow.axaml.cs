@@ -43,6 +43,9 @@ public partial class MainWindow : Window
 
     private void OnControlPointerPressed(object? sender, PointerPressedEventArgs e)
     {
+        // С зажатой клавишей Shift мышь не перетаскивает, а выделяет текст в TextBox как обычно
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Shift)) return;
+
         if (sender is Control ctrl && e.GetCurrentPoint(ctrl).Properties.IsLeftButtonPressed)
         {
             _dragSource = ctrl;
@@ -136,16 +139,20 @@ public partial class MainWindow : Window
         switch (control)
         {
             case TextBox tb:
-                tb.Text = text;
+                // В однострочном поле переводы строк заменяем пробелами, чтобы оно не вырастало
+                tb.Text = tb.AcceptsReturn ? text : ToSingleLine(text);
                 break;
             case TextBlock lbl:
                 lbl.Text = text;
                 break;
             case Button btn:
-                btn.Content = text;
+                btn.Content = ToSingleLine(text);
                 break;
         }
     }
+
+    private static string ToSingleLine(string text) =>
+        string.Join(' ', text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
 
     private void ButtonExit_Click(object? sender, RoutedEventArgs e)
     {

@@ -45,7 +45,7 @@
                 Content="Выход"
                 Height="38"
                 HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                 DragDrop.AllowDrop="True"
                 Click="ButtonExit_Click" />
     </Grid>
