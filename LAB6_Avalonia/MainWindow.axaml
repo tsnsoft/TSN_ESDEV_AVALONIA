@@ -11,90 +11,91 @@
         WindowStartupLocation="CenterScreen">
 
     <!-- Корневой контейнер с прозрачным фоном: окно принимает нестандартную форму содержимого -->
-    <Grid Width="500" Height="500"
-          HorizontalAlignment="Center"
-          VerticalAlignment="Center"
-          Background="Transparent"
-          PointerPressed="Root_PointerPressed">
+    <!-- Viewbox увеличивает фигуру вместе с окном, когда его разворачивают -->
+    <Viewbox Stretch="Uniform">
+        <Grid Width="500" Height="500"
+              Background="Transparent"
+              PointerPressed="Root_PointerPressed">
 
-        <!-- Картинка нестандартной формы (можно заменить геометрией Path/Polygon по варианту) -->
-        <Image Source="avares://LAB6_Avalonia/Assets/csharp.png"
-               Width="500" Height="500"
-               Stretch="Uniform" />
+            <!-- Картинка нестандартной формы (можно заменить геометрией Path/Polygon по варианту) -->
+            <Image Source="avares://LAB6_Avalonia/Assets/csharp.png"
+                   Width="500" Height="500"
+                   Stretch="Uniform" />
 
-        <!-- Слой программного рисования (эллипс и надпись) -->
-        <local:CustomGraphicsCanvas IsHitTestVisible="False" />
+            <!-- Слой программного рисования (эллипс и надпись) -->
+            <local:CustomGraphicsCanvas IsHitTestVisible="False" />
 
-        <!-- Кнопки управления нестандартным окном: свернуть, развернуть/восстановить, закрыть -->
-        <StackPanel Orientation="Horizontal"
-                    Spacing="6"
+            <!-- Кнопки управления нестандартным окном: свернуть, развернуть/восстановить, закрыть -->
+            <StackPanel Orientation="Horizontal"
+                        Spacing="6"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="0,-30,0,0">
+                <Button Content="_"
+                        Width="40" Height="38"
+                        FontSize="18" FontWeight="Bold"
+                        Background="White" Foreground="Red"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Свернуть"
+                        Click="ButtonMinimize_Click" />
+                <Button Content="□"
+                        Width="40" Height="38"
+                        FontSize="16" FontWeight="Bold"
+                        Background="White" Foreground="Red"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Развернуть / восстановить"
+                        Click="ButtonMaximize_Click" />
+                <Button Content="X"
+                        Width="40" Height="38"
+                        FontSize="18" FontWeight="Bold"
+                        Background="White" Foreground="Red"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Закрыть"
+                        Click="ButtonClose_Click" />
+            </StackPanel>
+
+            <!-- Текущие дата и время -->
+            <Border Background="#CC68207B"
+                    CornerRadius="6"
+                    Padding="10,4"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Margin="0,-30,0,0">
-            <Button Content="_"
-                    Width="40" Height="38"
-                    FontSize="18" FontWeight="Bold"
-                    Background="White" Foreground="Red"
-                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                    ToolTip.Tip="Свернуть"
-                    Click="ButtonMinimize_Click" />
-            <Button Content="□"
-                    Width="40" Height="38"
-                    FontSize="16" FontWeight="Bold"
-                    Background="White" Foreground="Red"
-                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                    ToolTip.Tip="Развернуть / восстановить"
-                    Click="ButtonMaximize_Click" />
-            <Button Content="X"
-                    Width="40" Height="38"
-                    FontSize="18" FontWeight="Bold"
-                    Background="White" Foreground="Red"
-                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                    ToolTip.Tip="Закрыть"
-                    Click="ButtonClose_Click" />
-        </StackPanel>
-
-        <!-- Текущие дата и время -->
-        <Border Background="#CC68207B"
-                CornerRadius="6"
-                Padding="10,4"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Margin="0,50,0,0"
-                IsHitTestVisible="False">
-            <TextBlock x:Name="LabelDateTime"
-                       FontSize="14"
-                       FontWeight="Bold"
-                       Foreground="White"
-                       HorizontalAlignment="Center" />
-        </Border>
-
-        <!-- Поле ввода текста для бегущей строки и сама бегущая строка -->
-        <StackPanel HorizontalAlignment="Center"
-                    VerticalAlignment="Bottom"
-                    Margin="0,0,0,105"
-                    Spacing="4">
-            <TextBox x:Name="TextBoxTicker"
-                     Width="190"
-                     Background="Gainsboro"
-                     Foreground="Black"
-                     HorizontalContentAlignment="Center"
-                     PlaceholderText="Текст бегущей строки"
-                     TextChanged="TextBoxTicker_TextChanged" />
-
-            <Border Background="#68207B"
-                    Width="190"
-                    Height="26"
-                    CornerRadius="3"
-                    Padding="4,2"
-                    ClipToBounds="True">
-                <TextBlock x:Name="LabelTicker"
-                           FontSize="13"
+                    Margin="0,50,0,0"
+                    IsHitTestVisible="False">
+                <TextBlock x:Name="LabelDateTime"
+                           FontSize="14"
                            FontWeight="Bold"
-                           Foreground="Yellow"
-                           VerticalAlignment="Center"
-                           TextWrapping="NoWrap" />
+                           Foreground="White"
+                           HorizontalAlignment="Center" />
             </Border>
-        </StackPanel>
-    </Grid>
+
+            <!-- Поле ввода текста для бегущей строки и сама бегущая строка -->
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,105"
+                        Spacing="4">
+                <TextBox x:Name="TextBoxTicker"
+                         Width="190"
+                         Background="Gainsboro"
+                         Foreground="Black"
+                         HorizontalContentAlignment="Center"
+                         PlaceholderText="Текст бегущей строки"
+                         TextChanged="TextBoxTicker_TextChanged" />
+
+                <Border Background="#68207B"
+                        Width="190"
+                        Height="26"
+                        CornerRadius="3"
+                        Padding="4,2"
+                        ClipToBounds="True">
+                    <TextBlock x:Name="LabelTicker"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="Yellow"
+                               VerticalAlignment="Center"
+                               TextWrapping="NoWrap" />
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
 </Window>
