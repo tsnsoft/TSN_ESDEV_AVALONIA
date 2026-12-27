@@ -79,7 +79,7 @@
                      Background="Gainsboro"
                      Foreground="Black"
                      HorizontalContentAlignment="Center"
-                     PlaceholderText="Текст для бегущей строки"
+                     PlaceholderText="Текст бегущей строки"
                      TextChanged="TextBoxTicker_TextChanged" />
 
             <Border Background="#68207B"
