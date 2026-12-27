@@ -8,10 +8,10 @@
 
 Требуется [.NET 10 SDK](https://dotnet.microsoft.com/download) (или новее).
 
-`ash
+```bash
 cd LAB3_Avalonia
 dotnet run
-`
+```
 
 ## Примеры и скриншоты
 
@@ -31,13 +31,25 @@ dotnet run
 
 Компоненты выбора (TabControl, CheckBox, ComboBox, RadioButton, список флажков, ListBox, TimePicker, Calendar) и переход между двумя окнами.
 
-![LAB5df_Avalonia](LAB5df_Avalonia/screenshot.png)
+| Окно 1 – Вкладка 1 | Окно 1 – Вкладка 2 |
+|---|---|
+| ![Окно 1 – Вкладка 1](LAB5df_Avalonia/screenshot.png) | ![Окно 1 – Вкладка 2](LAB5df_Avalonia/screenshot_tab2.png) |
+
+![Окно 2 – Вторая форма](LAB5df_Avalonia/screenshot_win2.png)
 
 ### [LAB5mf_Avalonia](LAB5mf_Avalonia) – Тема 5. Элементы пользовательского интерфейса (5 окон)
 
 Многооконное приложение из пяти окон с переходами вперёд/назад, паттерном MySingleton и Avalonia.Controls.DataGrid.
 
-![LAB5mf_Avalonia](LAB5mf_Avalonia/screenshot.png)
+| Окно 1 | Окно 2 |
+|---|---|
+| ![Окно 1](LAB5mf_Avalonia/screenshot_1.png) | ![Окно 2](LAB5mf_Avalonia/screenshot_2.png) |
+
+| Окно 3 | Окно 4 |
+|---|---|
+| ![Окно 3](LAB5mf_Avalonia/screenshot_3.png) | ![Окно 4](LAB5mf_Avalonia/screenshot_4.png) |
+
+![Окно 5](LAB5mf_Avalonia/screenshot_5.png)
 
 ### [LAB6_Avalonia](LAB6_Avalonia) – Тема 6. Работа с формами и графикой
 

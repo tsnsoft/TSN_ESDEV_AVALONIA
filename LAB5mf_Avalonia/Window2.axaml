@@ -9,7 +9,7 @@
 
     <Grid Margin="16" RowDefinitions="*,Auto,Auto" RowSpacing="12">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="16" VerticalAlignment="Center">
-            <ListBox x:Name="ListBox1" Grid.Column="0" FontSize="18" Height="150"
+            <ListBox x:Name="ListBox1" Grid.Column="0" FontSize="18" Height="190"
                      SelectionChanged="ListBox1_SelectionChanged">
                 <ListBoxItem Content="Казахстан" />
                 <ListBoxItem Content="Россия" />
