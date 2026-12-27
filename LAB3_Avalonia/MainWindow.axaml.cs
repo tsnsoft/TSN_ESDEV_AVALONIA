@@ -34,8 +34,9 @@ public partial class MainWindow : Window
                     throw new ArithmeticException("Нет вещественных корней");
                 }
 
-                TextBoxX1.Text = x1.ToString("0.00", CultureInfo.InvariantCulture);
-                TextBoxX2.Text = x2.ToString("0.00", CultureInfo.InvariantCulture);
+                // Прибавляем 0.0, чтобы вместо «-0.00» выводилось «0.00»
+                TextBoxX1.Text = (x1 + 0.0).ToString("0.00", CultureInfo.InvariantCulture);
+                TextBoxX2.Text = (x2 + 0.0).ToString("0.00", CultureInfo.InvariantCulture);
             }
             catch (Exception)
             {

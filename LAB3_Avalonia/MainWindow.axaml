@@ -39,7 +39,7 @@
                 Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="5"
                 Content="Решение"
                 HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                 VerticalAlignment="Bottom"
                 Height="34"
                 Click="ButtonSolution_Click" />
