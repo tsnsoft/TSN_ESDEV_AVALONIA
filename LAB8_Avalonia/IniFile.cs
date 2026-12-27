@@ -48,7 +48,8 @@ public class IniFile
                 if (eqIndex <= 0) continue;
 
                 string key = line[..eqIndex].Trim();
-                string value = line[(eqIndex + 1)..];
+                // Значение берём из исходной строки, чтобы не потерять пробелы в конце
+                string value = rawLine[(rawLine.IndexOf('=') + 1)..];
 
                 if (!_data.TryGetValue(currentSection, out var sectionDict))
                 {

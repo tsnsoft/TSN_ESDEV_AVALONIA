@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
@@ -49,12 +51,13 @@ public partial class MainWindow : Window
 
         if (myIni.KeyExists("Length", "richTextBox1"))
         {
-            if (int.TryParse(myIni.ReadKey("Length", "richTextBox1"), out int count))
+            // Читаем только реально существующие строки: испорченное значение Length не уронит программу
+            if (int.TryParse(myIni.ReadKey("Length", "richTextBox1"), out int count) && count > 0)
             {
-                var lines = new string[count];
-                for (int i = 0; i < count; i++)
+                var lines = new List<string>();
+                for (int i = 0; i < count && myIni.KeyExists("Lines_" + i, "richTextBox1"); i++)
                 {
-                    lines[i] = myIni.ReadKey("Lines_" + i, "richTextBox1");
+                    lines.Add(myIni.ReadKey("Lines_" + i, "richTextBox1"));
                 }
                 RichTextBox1.Text = string.Join(Environment.NewLine, lines);
             }
@@ -66,6 +69,19 @@ public partial class MainWindow : Window
     {
         base.OnClosing(e);
 
+        try
+        {
+            SaveToIni();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Нет прав на запись в папку программы – сообщаем в консоль и спокойно закрываемся
+            Console.Error.WriteLine("Не удалось сохранить " + FileName + ": " + ex.Message);
+        }
+    }
+
+    private void SaveToIni()
+    {
         var myIni = new IniFile(FileName);
         if (CheckBoxReset.IsChecked == true)
         {
