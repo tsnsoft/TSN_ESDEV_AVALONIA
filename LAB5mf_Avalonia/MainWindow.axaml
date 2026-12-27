@@ -17,12 +17,12 @@
 
         <Grid Grid.Row="1" ColumnDefinitions="110,*,110" VerticalAlignment="Center">
             <Button Grid.Column="0" Content="Выход" FontSize="18" Height="42"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonExit_Click" />
             <Image Grid.Column="1" Source="avares://LAB5mf_Avalonia/Assets/csharp.png"
                    Width="52" Height="50" HorizontalAlignment="Center" />
             <Button Grid.Column="2" Content="Далее" FontSize="18" Height="42"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonNext_Click" />
         </Grid>
     </Grid>

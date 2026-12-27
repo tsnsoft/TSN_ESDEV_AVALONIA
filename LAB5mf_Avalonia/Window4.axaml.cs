@@ -22,8 +22,12 @@ public partial class Window4 : Window
             new() { Value = "Не знаю" }
         };
 
+        // Запоминаем прошлый выбор до заполнения таблицы (при первом открытии – первая строка)
+        string saved = MySingleton.GetInstance().GetForm4DataGrid();
+        int index = items.FindIndex(row => row.Value == saved);
+
         DataGrid1.ItemsSource = items;
-        DataGrid1.SelectedIndex = 0;
+        DataGrid1.SelectedIndex = index >= 0 ? index : 0;
     }
 
     public Window4(Window3 window3) : this()
@@ -59,7 +63,8 @@ public partial class Window4 : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (!_isNavigating)
+        // При Shutdown() окна закрываются повторно – второй раз завершение не вызываем
+        if (!_isNavigating && e.CloseReason != WindowCloseReason.ApplicationShutdown)
             MainWindow.ShutdownApp();
     }
 }

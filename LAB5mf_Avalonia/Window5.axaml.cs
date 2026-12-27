@@ -42,7 +42,8 @@ public partial class Window5 : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (!_isNavigating)
+        // При Shutdown() окна закрываются повторно – второй раз завершение не вызываем
+        if (!_isNavigating && e.CloseReason != WindowCloseReason.ApplicationShutdown)
             MainWindow.ShutdownApp();
     }
 }

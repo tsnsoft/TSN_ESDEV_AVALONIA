@@ -11,7 +11,16 @@ public partial class Window3 : Window
     public Window3()
     {
         InitializeComponent();
-        ComboBox1.SelectedIndex = 0;
+
+        // Восстанавливаем прошлый выбор из MySingleton (при первом открытии – первая строка)
+        string saved = MySingleton.GetInstance().GetForm3ComboBox();
+        int index = 0;
+        for (int i = 0; i < ComboBox1.Items.Count; i++)
+        {
+            if (ComboBox1.Items[i] is ComboBoxItem item && item.Content?.ToString() == saved)
+                index = i;
+        }
+        ComboBox1.SelectedIndex = index;
     }
 
     public Window3(Window2 window2) : this()
@@ -47,7 +56,8 @@ public partial class Window3 : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (!_isNavigating)
+        // При Shutdown() окна закрываются повторно – второй раз завершение не вызываем
+        if (!_isNavigating && e.CloseReason != WindowCloseReason.ApplicationShutdown)
             MainWindow.ShutdownApp();
     }
 }

@@ -24,10 +24,10 @@
 
         <Grid Grid.Row="2" ColumnDefinitions="110,*,110">
             <Button Grid.Column="0" Content="Назад" FontSize="18" Height="42"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonBack_Click" />
             <Button Grid.Column="2" Content="Далее" FontSize="18" Height="42"
-                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="ButtonNext_Click" />
         </Grid>
     </Grid>

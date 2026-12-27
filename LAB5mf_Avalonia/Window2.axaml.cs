@@ -11,7 +11,16 @@ public partial class Window2 : Window
     public Window2()
     {
         InitializeComponent();
-        ListBox1.SelectedIndex = 0;
+
+        // Восстанавливаем прошлый выбор из MySingleton (при первом открытии – первая строка)
+        string saved = MySingleton.GetInstance().GetForm2ListBox();
+        int index = 0;
+        for (int i = 0; i < ListBox1.Items.Count; i++)
+        {
+            if (ListBox1.Items[i] is ListBoxItem item && item.Content?.ToString() == saved)
+                index = i;
+        }
+        ListBox1.SelectedIndex = index;
     }
 
     public Window2(MainWindow mainWindow) : this()
@@ -47,7 +56,8 @@ public partial class Window2 : Window
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (!_isNavigating)
+        // При Shutdown() окна закрываются повторно – второй раз завершение не вызываем
+        if (!_isNavigating && e.CloseReason != WindowCloseReason.ApplicationShutdown)
             MainWindow.ShutdownApp();
     }
 }
