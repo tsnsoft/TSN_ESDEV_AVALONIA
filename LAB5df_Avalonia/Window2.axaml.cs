@@ -5,7 +5,9 @@ namespace LAB5df_Avalonia;
 
 public partial class Window2 : Window
 {
+    // Ссылка на главное окно, чтобы читать его данные и вернуться к нему
     private readonly MainWindow? _mainWindow;
+    // true – нажата кнопка «Назад»
     private bool _returningToMain;
 
     public Window2()
@@ -13,6 +15,7 @@ public partial class Window2 : Window
         InitializeComponent();
     }
 
+    // this() сначала вызывает конструктор без параметров, который создаёт компоненты
     public Window2(MainWindow mainWindow) : this()
     {
         _mainWindow = mainWindow;
@@ -21,6 +24,7 @@ public partial class Window2 : Window
             "\n" + mainWindow.SelectedCountryInfo;
     }
 
+    // Кнопка «Назад»: закрываем это окно и показываем главное
     private void ButtonBack_Click(object? sender, RoutedEventArgs e)
     {
         _returningToMain = true;
@@ -28,6 +32,7 @@ public partial class Window2 : Window
         _mainWindow?.Show();
     }
 
+    // Кнопка «Выход»: завершаем всю программу
     private void ButtonExit_Click(object? sender, RoutedEventArgs e)
     {
         MainWindow.ShutdownApp();

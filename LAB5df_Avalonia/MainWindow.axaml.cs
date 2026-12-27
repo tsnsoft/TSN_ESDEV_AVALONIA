@@ -9,7 +9,9 @@ namespace LAB5df_Avalonia;
 
 public partial class MainWindow : Window
 {
+    // true – начальные значения уже заданы, и на события можно показывать сообщения
     private bool _isInitialized;
+    // true – идёт переход между окнами, а не выход из программы
     private bool _isNavigating;
 
     // Свойства для передачи выбранных значений во второе окно
@@ -19,12 +21,14 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        // Задаём начальные значения; сообщения при этом не показываем, пока _isInitialized = false
         ListBoxCountries.SelectedIndex = 0;
         TimePickerMain.SelectedTime = DateTime.Now.TimeOfDay;
         RadioKnowledge.IsChecked = true;
         _isInitialized = true;
     }
 
+    // Флажок «Вы любите C#?»: включает или отключает выпадающий список и надпись
     private async void CheckBoxLike_IsCheckedChanged(object? sender, RoutedEventArgs e)
     {
         if (!_isInitialized) return;
@@ -32,6 +36,7 @@ public partial class MainWindow : Window
         if (CheckBoxLike.IsChecked == true)
         {
             ComboBoxDegree.IsEnabled = true;
+            // Если в списке ещё ничего не выбрано, выбираем первый пункт
             if (ComboBoxDegree.SelectedIndex == -1)
                 ComboBoxDegree.SelectedIndex = 0;
             LabelDegree.IsVisible = true;
@@ -45,6 +50,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Выбор пункта в выпадающем списке
     private void ComboBoxDegree_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (ComboBoxDegree.SelectedItem is ComboBoxItem item)
@@ -53,6 +59,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Общий обработчик всех переключателей: sender – тот, который изменился
     private async void RadioPower_IsCheckedChanged(object? sender, RoutedEventArgs e)
     {
         if (!_isInitialized) return;
@@ -63,9 +70,11 @@ public partial class MainWindow : Window
         }
     }
 
+    // Кнопка «Купить»: собираем отмеченные товары в нумерованный список
     private async void ButtonBuy_Click(object? sender, RoutedEventArgs e)
     {
         var selected = new List<string>();
+        // Просматриваем все флажки на панели магазина
         foreach (var child in ShopPanel.Children)
         {
             if (child is CheckBox cb && cb.IsChecked == true && cb.Content is string name)
@@ -89,6 +98,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Выбор страны в списке
     private void ListBoxCountries_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (ListBoxCountries.SelectedItem is ListBoxItem item)
@@ -97,6 +107,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Выбор даты в календаре
     private void CalendarMain_SelectedDatesChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (CalendarMain.SelectedDate is DateTime dt)
@@ -105,6 +116,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Выбор времени
     private void TimePickerMain_SelectedTimeChanged(object? sender, TimePickerSelectedValueChangedEventArgs e)
     {
         if (e.NewTime is TimeSpan ts)
@@ -113,8 +125,10 @@ public partial class MainWindow : Window
         }
     }
 
+    // Переключение вкладок
     private async void MainTabControl_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        // Это же событие приходит и от списков внутри вкладок, поэтому проверяем источник
         if (!_isInitialized || !ReferenceEquals(e.Source, MainTabControl))
             return;
 
@@ -128,6 +142,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Кнопка «Вперёд»: скрываем это окно и открываем второе, передав ему ссылку на себя
     private void ButtonNext_Click(object? sender, RoutedEventArgs e)
     {
         _isNavigating = true;
@@ -137,11 +152,13 @@ public partial class MainWindow : Window
         _isNavigating = false;
     }
 
+    // Кнопка «Выход»
     private void ButtonExit_Click(object? sender, RoutedEventArgs e)
     {
         ShutdownApp();
     }
 
+    // Окно закрывают крестиком: завершаем всю программу
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
@@ -152,6 +169,7 @@ public partial class MainWindow : Window
         }
     }
 
+    // Завершение программы: закрывает все окна, в том числе скрытые
     public static void ShutdownApp()
     {
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
