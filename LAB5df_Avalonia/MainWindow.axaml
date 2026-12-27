@@ -3,7 +3,7 @@
         x:Class="LAB5df_Avalonia.MainWindow"
         Title="Компоненты выбора"
         Icon="avares://LAB5df_Avalonia/Assets/TSN-SOFT3.ico"
-        Width="720" Height="460"
+        Width="720" Height="515"
         CanResize="False"
         WindowStartupLocation="CenterScreen">
 
@@ -51,13 +51,13 @@
                     <Border Grid.Row="1" Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="12">
                         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
                             <TextBlock Grid.Row="0" Text="Магазинчик" FontWeight="SemiBold" />
-                            <WrapPanel x:Name="ShopPanel" Grid.Row="1" Orientation="Horizontal">
-                                <CheckBox Content="хлеб" Width="110" Margin="0,0,10,6" />
-                                <CheckBox Content="молоко" Width="110" Margin="0,0,10,6" />
-                                <CheckBox Content="соль" Width="110" Margin="0,0,10,6" />
-                                <CheckBox Content="сахар" Width="110" Margin="0,0,10,6" />
-                                <CheckBox Content="мука" Width="110" Margin="0,0,10,6" />
-                            </WrapPanel>
+                            <UniformGrid x:Name="ShopPanel" Grid.Row="1" Columns="3" VerticalAlignment="Top">
+                                <CheckBox Content="хлеб" Margin="0,0,8,4" />
+                                <CheckBox Content="молоко" Margin="0,0,8,4" />
+                                <CheckBox Content="соль" Margin="0,0,8,4" />
+                                <CheckBox Content="сахар" Margin="0,0,8,4" />
+                                <CheckBox Content="мука" Margin="0,0,8,4" />
+                            </UniformGrid>
                             <Button Grid.Row="2" Content="Купить" HorizontalAlignment="Stretch"
                                     HorizontalContentAlignment="Center" Height="36" Click="ButtonBuy_Click" />
                         </Grid>
